@@ -453,7 +453,8 @@ absentes par défaut :
 
 `home/steps.blade.php` suit une maquette fournie : quatre étapes (profil,
 projets, repérage, missions) côte à côte, décalées en hauteur une sur
-deux, chacune avec une icône dans une pastille vert citron (DA du hero),
+deux, chacune avec une icône 3D (`public/images/etapes/`) dans un cercle
+blanc cerclé de vert citron,
 titre de section avec la fin en italique d'accent. Pas de
 tirets ni de ligne entre les étapes, à la demande du propriétaire.
 
