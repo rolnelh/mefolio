@@ -1,8 +1,8 @@
 {{--
     Section "Nos talents créatifs" : grille de cartes profil x-creatif-card
     (photo qui déborde en haut, nom, profession, bio tronquée, bouton "Voir
-    le profil"), en alternant les trois tons de la DA (sombre, vert citron,
-    clair).
+    le profil"), toutes aux couleurs du hero (blanc, texte foncé, bouton
+    vert citron).
 
     Variables attendues : $creatifs (Collection, injectée par
     HomeController).
@@ -28,8 +28,8 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6">
-            @foreach ($creatifs as $i => $creatif)
-                <x-creatif-card :creatif="$creatif" :ton="$i % 3" />
+            @foreach ($creatifs as $creatif)
+                <x-creatif-card :creatif="$creatif" />
             @endforeach
         </div>
     </div>

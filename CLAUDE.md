@@ -68,7 +68,6 @@ resources/views/
 ├── home.blade.php                   orchestrateur (~20 lignes)
 ├── home/                            une section de la page d'accueil par fichier
 │   ├── hero.blade.php
-│   ├── avantages.blade.php
 │   ├── benefits.blade.php
 │   ├── steps.blade.php
 │   ├── recent-projects.blade.php
@@ -389,17 +388,16 @@ absentes par défaut :
   (PR 69), grande image de fond (PR 70), puis galerie de cartes en
   perspective (PR 71), retirés à la demande.
 - Les sections suivantes de l'accueil suivent aussi des maquettes du
-  propriétaire : `home/avantages.blade.php` (titre sur deux lignes, la
-  seconde en gris, et quatre tuiles avec une pile de mini-cartes
-  inclinées ; utilise `$projects` et `$heroCreatifs` du scope parent),
-  `home/benefits.blade.php` (grille de six cartes blanches, illustration
+  propriétaire : `home/benefits.blade.php` (grille de six cartes blanches, illustration
   à gauche et flèche en haut à droite, icônes de `public/images`) et
   `home/talents.blade.php` (grille de cartes `x-creatif-card`). La carte
   profil `x-creatif-card`, partagée avec `creatifs/index`, suit une
   maquette fournie dans la DA Mefolio : photo qui déborde en haut, nom,
-  profession, bio tronquée sur deux lignes, bouton "Voir le profil" ; trois
-  tons de la DA (sombre, vert citron, clair) via la prop `ton`, ou déduits
-  de l'id. Ne pas y introduire d'autres couleurs que celles de la DA. `home/recent-projects.blade.php` est une grille de
+  profession, bio tronquée sur deux lignes, bouton "Voir le profil" ;
+  toutes les cartes aux couleurs du hero (blanc bordé, texte foncé,
+  bouton vert citron). Le propriétaire ne veut pas de cartes de couleurs
+  différentes. La section "Tout votre parcours créatif"
+  (`home/avantages.blade.php`) a été supprimée à sa demande. `home/recent-projects.blade.php` est une grille de
   6 cartes (3 par ligne sur desktop) : image arrondie avec une encoche
   en haut à droite pour deux étiquettes (technologies, sinon catégorie)
   et une encoche en bas à droite pour un bouton rond noir à flèche vert

@@ -5,25 +5,23 @@
       - photo de profil en haut, qui déborde au-dessus de la carte ;
       - en bas : prénom et nom, profession (specialite), extrait de bio
         tronqué sur deux lignes, bouton "Voir le profil".
-    Trois tons de la DA alternent selon `ton` (0, 1, 2) :
-      0 sombre (gris 900, texte blanc, bouton vert citron),
-      1 vert citron (texte foncé, bouton noir),
-      2 clair (blanc bordé, texte foncé, bouton vert citron).
-    Sans `ton`, il est déduit de l'id du créatif pour varier d'une carte à
-    l'autre. Le parent doit laisser ~4 rem au-dessus de la carte (la
-    carte réserve elle-même cette place avec pt-16).
+    Une seule palette pour toutes les cartes, celle du hero : carte
+    blanche bordée, texte foncé, bouton vert citron. Le parent doit laisser
+    ~4 rem au-dessus de la carte (la carte réserve elle-même cette place
+    avec pt-16).
 
-    Props : creatif (modèle Creatif), ton (int|null, facultatif).
+    Props : creatif (modèle Creatif).
 --}}
-@props(['creatif', 'ton' => null])
+@props(['creatif'])
 
 @php
-    $ton = ($ton ?? ($creatif->id ?? 0)) % 3;
     $styles = [
-        ['carte' => 'bg-gray-900 text-white', 'meta' => 'text-white/60', 'bio' => 'text-white/70', 'bouton' => 'bg-lime-300 text-gray-900 hover:bg-lime-200', 'anneau' => 'ring-gray-900'],
-        ['carte' => 'bg-lime-300 text-gray-900', 'meta' => 'text-gray-900/60', 'bio' => 'text-gray-900/70', 'bouton' => 'bg-gray-900 text-white hover:bg-black', 'anneau' => 'ring-lime-300'],
-        ['carte' => 'bg-white text-gray-900 ring-1 ring-gray-900/10', 'meta' => 'text-gray-500', 'bio' => 'text-gray-500', 'bouton' => 'bg-lime-300 text-gray-900 hover:bg-lime-200', 'anneau' => 'ring-white'],
-    ][$ton];
+        'carte' => 'bg-white text-gray-900 ring-1 ring-gray-900/10',
+        'meta' => 'text-gray-500',
+        'bio' => 'text-gray-500',
+        'bouton' => 'bg-lime-300 text-gray-900 hover:bg-lime-200',
+        'anneau' => 'ring-white',
+    ];
     $nomComplet = trim(($creatif->prenom ?? '') . ' ' . ($creatif->nom ?? '')) ?: __('Créatif');
     $profil = route('creatifs.show', $creatif->slug);
 @endphp

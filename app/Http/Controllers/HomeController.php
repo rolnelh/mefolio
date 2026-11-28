@@ -31,8 +31,7 @@ class HomeController extends Controller
     $creatifs = Creatif::where('is_paused', false)->orderBy('created_at', 'desc')->take(8)->get();
     $creatifCount = Creatif::where('is_paused', false)->count();
 
-    // Avatars de la preuve sociale du hero (home/hero.blade.php), et
-    // complément de sa galerie s'il y a trop peu de projets avec image :
+    // Avatars de la preuve sociale du hero (home/hero.blade.php) :
     // uniquement des créatifs avec une vraie photo (jamais d'avatars par
     // initiales).
     $heroCreatifs = Creatif::where('is_paused', false)
