@@ -9,7 +9,7 @@
         Poppins (font-poppins), comme la maquette ;
       - sous-titre, bouton vert citron + bouton secondaire, preuve sociale
         (avatars : photo du créatif, sinon public/images/avatar.webp, puis
-        "Ils nous ont déjà rejoints", sans compteur) ;
+        "nous ont déjà rejoints", sans compteur) ;
       - rangée de quatre cartes inclinées à bord blanc qui se chevauchent,
         chacune avec une image (public/images/hero/, fournies par le
         propriétaire), un libellé et un lien : Missions, Challenges,
@@ -170,7 +170,7 @@
                         @endforeach
                     </div>
                 @endif
-                <p class="text-xs text-gray-500">{{ __('Ils nous ont déjà rejoints') }}</p>
+                <p class="text-xs text-gray-500">{{ __('nous ont déjà rejoints') }}</p>
             </div>
         @endif
     </div>
