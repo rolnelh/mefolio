@@ -1,14 +1,16 @@
 {{--
     Section hero de la page d'accueil, sur le modèle d'une maquette fournie :
       - fond clair avec une trame de lignes fines ;
-      - titre centré avec deux petites images glissées entre les mots
-        (une ronde après "valorisez", une en pilule après "talents
-        africains") et la fin en italique d'accent (police font-accent) ;
+      - titre centré avec deux éléments glissés entre les mots : une
+        pastille vert citron avec une icône de curseur après "valorisez",
+        et une photo en pilule (public/images/hero-dame.webp, recadrée
+        depuis la maquette Fiacre Studio) après "talents africains" ; la
+        fin du titre en italique d'accent (police font-accent) ;
       - sous-titre, bouton vert citron + bouton secondaire, preuve sociale ;
       - rangée de quatre cartes photo inclinées, à bord blanc épais, qui
         se chevauchent.
-    Images : celles des projets mis en avant (config/mefolio.php, clé
-    projets_vedette), complétées par les photos de créatifs s'il en manque.
+    Images des cartes : celles des projets mis en avant (config/mefolio.php,
+    clé projets_vedette), complétées par les photos de créatifs.
 
     Variables attendues (fournies par home.blade.php) :
     - $heroCreatifs  Collection  Créatifs avec une vraie photo : avatars de la
@@ -22,9 +24,6 @@
         ->map(fn ($v) => ['image' => asset($v['image']), 'titre' => $v['titre']])
         ->concat($heroCreatifs->map(fn ($c) => ['image' => $c->photo, 'titre' => trim($c->prenom . ' ' . $c->nom)]))
         ->values();
-    // Deux images dans le titre, quatre cartes dessous.
-    $heroImageTitre1 = $heroImages[4] ?? $heroImages[0] ?? null;
-    $heroImageTitre2 = $heroImages[3] ?? $heroImages[1] ?? null;
     $heroCartes = $heroImages->take(4);
     // Inclinaison et décalage vertical de chaque carte, de gauche à droite.
     $heroPoses = [
@@ -89,16 +88,15 @@
 
         <h1 class="hero-apparition text-[2.4rem] sm:text-6xl font-semibold tracking-tight text-gray-900 leading-[1.12]" style="--d: 150ms">
             {{ __('Découvrez, valorisez') }}
-            @if ($heroImageTitre1)
-                <img src="{{ $heroImageTitre1['image'] }}" alt="" aria-hidden="true"
-                    class="inline-block h-[0.8em] w-[0.8em] -mt-[0.15em] rounded-full object-cover align-middle ring-4 ring-white shadow-md">
-            @endif
+            <span class="inline-flex h-[0.8em] w-[0.8em] -mt-[0.15em] items-center justify-center rounded-full bg-lime-300 align-middle ring-4 ring-white shadow-md" aria-hidden="true">
+                <svg class="h-[0.42em] w-[0.42em] text-gray-900" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4.2 2.6a.9.9 0 011.02-.2l15.3 6.6a.9.9 0 01-.08 1.69l-6.15 1.98-1.98 6.15a.9.9 0 01-1.69.08L4 3.62a.9.9 0 01.2-1.02z" />
+                </svg>
+            </span>
             {{ __('et recrutez') }}
             <span class="font-accent italic font-normal tracking-normal">{{ __('les talents africains') }}</span>
-            @if ($heroImageTitre2)
-                <img src="{{ $heroImageTitre2['image'] }}" alt="" aria-hidden="true"
-                    class="inline-block h-[0.8em] w-[1.9em] -mt-[0.15em] rounded-full object-cover align-middle ring-4 ring-white shadow-md">
-            @endif
+            <img src="{{ asset('images/hero-dame.webp') }}" alt="" aria-hidden="true"
+                class="inline-block h-[0.8em] w-[1.9em] -mt-[0.15em] rounded-full object-cover align-middle ring-4 ring-white shadow-md">
         </h1>
 
         <p class="hero-apparition mt-6 mx-auto max-w-xl text-base sm:text-lg text-gray-500 leading-relaxed" style="--d: 300ms">

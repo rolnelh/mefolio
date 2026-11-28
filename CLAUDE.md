@@ -374,11 +374,12 @@ absentes par défaut :
   projet (page d'agence web centrée) : titre centré « Découvrez, valorisez
   et recrutez les talents africains », la fin en italique d'accent (`font-accent` = Instrument Serif, chargée dans
   `layouts/app.blade.php` et déclarée dans `tailwind.config.js`), avec
-  deux petites images glissées entre les mots, bouton vert citron
+  une pastille vert citron à icône de curseur et une photo en pilule
+  (`public/images/hero-dame.webp`) glissées entre les mots, bouton vert citron
   (`bg-lime-300`) + bouton secondaire blanc, avatars + compteur, puis une
   rangée de quatre cartes photo inclinées à bord blanc, sur une trame de
-  lignes fines. Les images (titre et cartes) sont celles des projets mis
-  en avant de `config/mefolio.php`. Le propriétaire tient à garder ses
+  lignes fines. Les images des cartes sont celles des projets mis en avant
+  de `config/mefolio.php`. Le propriétaire tient à garder ses
   couleurs de boutons (vert citron) : ne pas les remplacer en reprenant
   une maquette. Le bandeau défilant des domaines a été retiré. Animations
   désactivées si l'utilisateur a activé "réduire les animations"
