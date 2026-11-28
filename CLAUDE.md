@@ -449,6 +449,14 @@ absentes par défaut :
   de l'écran pour les derniers menus. Ne pas remettre `relative` sur le
   wrapper de `x-nav-mega`.
 
+### Section des étapes de l'accueil
+
+`home/steps.blade.php` suit une maquette fournie : quatre étapes (profil,
+projets, repérage, missions) côte à côte, décalées en hauteur une sur
+deux, chacune avec une icône dans une pastille vert citron (DA du hero),
+titre de section avec la fin en italique d'accent. Pas de
+tirets ni de ligne entre les étapes, à la demande du propriétaire.
+
 ### Barre de navigation mobile (bas d'écran)
 
 `layouts/navigation/bottom-nav.blade.php` suit une maquette fournie :
