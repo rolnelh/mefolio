@@ -1,34 +1,62 @@
-@props(['creatif'])
+{{--
+    Carte profil d'un créatif (accueil, section "Nos talents", et page
+    /creatifs), sur le modèle d'une maquette fournie, aux couleurs de la DA
+    Mefolio :
+      - photo de profil en haut, qui déborde au-dessus de la carte ;
+      - en bas : prénom et nom, profession (specialite), extrait de bio
+        tronqué sur deux lignes, bouton "Voir le profil".
+    Trois tons de la DA alternent selon `ton` (0, 1, 2) :
+      0 sombre (gris 900, texte blanc, bouton vert citron),
+      1 vert citron (texte foncé, bouton noir),
+      2 clair (blanc bordé, texte foncé, bouton vert citron).
+    Sans `ton`, il est déduit de l'id du créatif pour varier d'une carte à
+    l'autre. Le parent doit laisser ~4 rem au-dessus de la carte (la
+    carte réserve elle-même cette place avec pt-16).
 
-<div class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-amber-50 border border-gray-100 hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-300">
+    Props : creatif (modèle Creatif), ton (int|null, facultatif).
+--}}
+@props(['creatif', 'ton' => null])
 
-    {{-- Halos décoratifs façon verre dépoli --}}
-    <div class="absolute -top-8 -right-8 w-32 h-32 bg-indigo-200/40 rounded-full blur-2xl pointer-events-none"></div>
-    <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-violet-200/40 rounded-full blur-2xl pointer-events-none"></div>
+@php
+    $ton = ($ton ?? ($creatif->id ?? 0)) % 3;
+    $styles = [
+        ['carte' => 'bg-gray-900 text-white', 'meta' => 'text-white/60', 'bio' => 'text-white/70', 'bouton' => 'bg-lime-300 text-gray-900 hover:bg-lime-200', 'anneau' => 'ring-gray-900'],
+        ['carte' => 'bg-lime-300 text-gray-900', 'meta' => 'text-gray-900/60', 'bio' => 'text-gray-900/70', 'bouton' => 'bg-gray-900 text-white hover:bg-black', 'anneau' => 'ring-lime-300'],
+        ['carte' => 'bg-white text-gray-900 ring-1 ring-gray-900/10', 'meta' => 'text-gray-500', 'bio' => 'text-gray-500', 'bouton' => 'bg-lime-300 text-gray-900 hover:bg-lime-200', 'anneau' => 'ring-white'],
+    ][$ton];
+    $nomComplet = trim(($creatif->prenom ?? '') . ' ' . ($creatif->nom ?? '')) ?: __('Créatif');
+    $profil = route('creatifs.show', $creatif->slug);
+@endphp
 
-    <div class="relative p-7 flex flex-col items-center text-center">
-        <a href="{{ route('creatifs.show', $creatif->slug) }}" class="block mb-4">
+<div class="group relative pt-16">
+    <div class="relative flex h-full flex-col rounded-[28px] px-6 pb-6 pt-20 shadow-[0_20px_40px_-24px_rgba(17,24,39,0.35)] transition-transform duration-300 group-hover:-translate-y-1 {{ $styles['carte'] }}">
+
+        {{-- Photo qui déborde en haut --}}
+        <a href="{{ $profil }}" class="absolute left-6 -top-14 block" tabindex="-1" aria-hidden="true">
             @if ($creatif->photo)
-                <img src="{{ $creatif->photo }}" alt="{{ $creatif->prenom }} {{ $creatif->nom }}"
-                    class="w-20 h-20 rounded-full object-cover ring-4 ring-white shadow-md group-hover:scale-105 transition-transform duration-300">
+                <img src="{{ $creatif->photo }}" alt="" loading="lazy"
+                    onerror="this.onerror=null;this.src='{{ asset('images/avatar.webp') }}'"
+                    class="h-32 w-32 rounded-[26px] object-cover shadow-xl ring-4 {{ $styles['anneau'] }} transition-transform duration-500 group-hover:-translate-y-1 group-hover:-rotate-2">
             @else
-                <div
-                    class="w-20 h-20 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl font-black ring-4 ring-white shadow-md group-hover:scale-105 transition-transform duration-300 mx-auto">
-                    {{ strtoupper(substr($creatif->prenom ?: '?', 0, 1)) }}
-                </div>
+                <span class="flex h-32 w-32 items-center justify-center rounded-[26px] bg-gradient-to-br from-gray-700 to-gray-900 font-poppins text-4xl font-semibold text-lime-300 shadow-xl ring-4 {{ $styles['anneau'] }}">
+                    {{ strtoupper(mb_substr($creatif->prenom ?: ($creatif->nom ?: '?'), 0, 1)) }}
+                </span>
             @endif
         </a>
 
-        <a href="{{ route('creatifs.show', $creatif->slug) }}" class="block">
-            <h3 class="text-base font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">
-                {{ $creatif->prenom }} {{ $creatif->nom }}
-            </h3>
-        </a>
-        <p class="text-sm text-gray-500 mt-1">{{ $creatif->specialite ?? 'Créatif' }}</p>
+        <h3 class="font-poppins text-lg font-semibold leading-tight">
+            <a href="{{ $profil }}" class="hover:underline">{{ $nomComplet }}</a>
+        </h3>
+        <p class="mt-1 text-xs font-medium {{ $styles['meta'] }}">{{ $creatif->specialite ?: __('Créatif') }}</p>
+        @if ($creatif->bio)
+            <p class="mt-3 line-clamp-2 text-sm leading-relaxed {{ $styles['bio'] }}">{{ $creatif->bio }}</p>
+        @endif
 
-        <a href="{{ route('creatifs.show', $creatif->slug) }}"
-            class="mt-5 inline-flex items-center gap-1.5 bg-white/80 backdrop-blur border border-white text-gray-900 text-xs font-bold px-5 py-2.5 rounded-full shadow-sm hover:bg-gray-900 hover:text-white transition-all">
-            Voir le profil
-        </a>
+        <div class="mt-auto pt-5">
+            <a href="{{ $profil }}"
+                class="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition {{ $styles['bouton'] }}">
+                {{ __('Voir le profil') }} <span aria-hidden="true">→</span>
+            </a>
+        </div>
     </div>
 </div>

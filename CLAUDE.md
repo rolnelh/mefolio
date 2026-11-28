@@ -394,11 +394,12 @@ absentes par défaut :
   inclinées ; utilise `$projects` et `$heroCreatifs` du scope parent),
   `home/benefits.blade.php` (grille de six cartes blanches, illustration
   à gauche et flèche en haut à droite, icônes de `public/images`) et
-  `home/talents.blade.php` (cartes de profil alternant un style sombre et
-  un style clair à photo plein cadre ; `$creatifs` porte
-  `projects_count` via `withCount('projects')` dans `HomeController`).
-  `x-creatif-card` n'y est plus utilisé mais sert toujours sur
-  `creatifs/index`. `home/recent-projects.blade.php` est une grille de
+  `home/talents.blade.php` (grille de cartes `x-creatif-card`). La carte
+  profil `x-creatif-card`, partagée avec `creatifs/index`, suit une
+  maquette fournie dans la DA Mefolio : photo qui déborde en haut, nom,
+  profession, bio tronquée sur deux lignes, bouton "Voir le profil" ; trois
+  tons de la DA (sombre, vert citron, clair) via la prop `ton`, ou déduits
+  de l'id. Ne pas y introduire d'autres couleurs que celles de la DA. `home/recent-projects.blade.php` est une grille de
   6 cartes (3 par ligne sur desktop) : image arrondie avec une encoche
   en haut à droite pour deux étiquettes (technologies, sinon catégorie)
   et une encoche en bas à droite pour un bouton rond noir à flèche vert
