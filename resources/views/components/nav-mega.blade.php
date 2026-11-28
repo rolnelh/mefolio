@@ -9,10 +9,12 @@
     par rapport à la <nav> elle-même (la pilule, "relative" dans
     navigation.blade.php), ce qui le centre sous la nav quel que soit le
     bouton qui l'ouvre, sans déborder de l'écran pour les derniers menus.
+    `actif` (booléen) affiche le bouton en pilule noire, comme la page
+    active de la barre (la page courante appartient à ce menu).
     Le pt-3 du panneau sert de "pont" invisible : la souris peut descendre
     du bouton au panneau sans quitter le wrapper (pas de fermeture parasite).
 --}}
-@props(['label'])
+@props(['label', 'actif' => false])
 
 <div x-data="{ open: false, minuterie: null }"
     @mouseenter="clearTimeout(minuterie); open = true"
@@ -20,7 +22,7 @@
     @keydown.escape.window="open = false">
     <button type="button" @click="open = !open" @click.outside="open = false" :aria-expanded="open"
         class="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-full transition-all"
-        :class="open ? 'text-gray-950 bg-gray-100' : 'text-gray-700 hover:text-gray-950 hover:bg-gray-50'">
+        :class="@js($actif) ? 'bg-gray-900 text-white' : (open ? 'bg-white text-gray-950 shadow-sm' : 'text-gray-600 hover:text-gray-950 hover:bg-white/70')">
         {{ $label }}
         <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none"
             stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
