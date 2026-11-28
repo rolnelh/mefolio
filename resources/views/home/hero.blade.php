@@ -10,7 +10,7 @@
       - sous-titre, bouton vert citron + bouton secondaire, preuve sociale
         (quatre avatars 3D de public/images/avatars/, puis "nous ont déjà
         rejoints", sans compteur) ;
-      - rangée de quatre cartes inclinées à bord blanc qui se chevauchent,
+      - rangée de quatre cartes inclinées, espacées, à fin bord blanc (3 px),
         chacune avec une image (public/images/hero/, fournies par le
         propriétaire), un libellé et un lien : Missions, Challenges,
         Portfolio, Talent of the Week.
@@ -172,12 +172,12 @@
     </div>
 
     {{-- Rangée de cartes inclinées : Portfolio, Missions, Challenges, Talent of the Week --}}
-    <div class="relative z-0 mx-auto mt-14 sm:mt-16 flex max-w-5xl justify-center px-4">
+    <div class="relative z-0 mx-auto mt-14 sm:mt-16 flex max-w-5xl justify-center gap-3 sm:gap-6 px-4">
         @foreach ($heroCartes as $i => $carte)
-            <a href="{{ $carte['href'] }}" class="hero-carte relative block {{ $i > 0 ? '-ml-6 sm:-ml-8' : '' }} {{ $i >= 3 ? 'hidden sm:block' : '' }}"
+            <a href="{{ $carte['href'] }}" class="hero-carte relative block {{ $i >= 3 ? 'hidden sm:block' : '' }}"
                 style="{{ $heroPoses[$i] }} --d: {{ 600 + $i * 120 }}ms; z-index: {{ $i + 1 }};">
-                <span class="relative block h-36 w-36 sm:h-52 sm:w-52 lg:h-60 lg:w-60 overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_25px_50px_-20px_rgba(17,24,39,0.45)] transition-transform duration-500">
-                    <img src="{{ asset($carte['image']) }}" alt="" class="h-full w-full rounded-[22px] object-cover">
+                <span class="relative block h-[104px] w-[104px] sm:h-44 sm:w-44 lg:h-52 lg:w-52 overflow-hidden rounded-[24px] bg-white p-[3px] shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] transition-transform duration-500">
+                    <img src="{{ asset($carte['image']) }}" alt="" class="h-full w-full rounded-[21px] object-cover">
                     <span class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-gray-900 shadow-md">{{ $carte['libelle'] }}</span>
                 </span>
             </a>

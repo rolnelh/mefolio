@@ -378,7 +378,7 @@ absentes par défaut :
   une pastille vert citron à icône de curseur et une pilule noire à
   icônes de design glissées entre les mots, bouton vert citron
   (`bg-lime-300`) + bouton secondaire blanc, avatars + compteur, puis une
-  rangée de quatre cartes inclinées à bord blanc (Missions, Challenges,
+  rangée de quatre cartes inclinées et espacées, à fin bord blanc (Missions, Challenges,
   Portfolio, Talent of the Week : image de `public/images/hero/` fournie
   par le propriétaire, libellé, lien vers la page), sur une trame de lignes fines. Les avatars retombent sur
   `public/images/avatar.webp` si la photo manque ou ne charge pas. Le propriétaire tient à garder ses
