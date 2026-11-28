@@ -10,8 +10,9 @@
       - sous-titre, bouton vert citron + bouton secondaire, preuve sociale
         (avatars : photo du créatif, sinon public/images/avatar.webp) ;
       - rangée de quatre cartes inclinées à bord blanc qui se chevauchent,
-        chacune avec une illustration du site, un libellé et un lien :
-        Portfolio, Missions, Challenges, Talent of the Week.
+        chacune avec une image (public/images/hero/, fournies par le
+        propriétaire), un libellé et un lien : Missions, Challenges,
+        Portfolio, Talent of the Week.
 
     Variables attendues (fournies par home.blade.php) :
     - $heroCreatifs  Collection  Créatifs avec une vraie photo : avatars de la
@@ -22,12 +23,12 @@
     $heroAvatars = $heroCreatifs->take(4);
 
     // Quatre cartes qui résument ce qu'on fait sur Mefolio, chacune avec
-    // une illustration du site, un libellé et un lien vers sa page.
+    // une image (public/images/hero/), un libellé et un lien vers sa page.
     $heroCartes = [
-        ['libelle' => __('Portfolio'), 'image' => 'images/projets/baobab.webp', 'href' => route('projects.index')],
-        ['libelle' => __('Missions'), 'image' => 'images/vision-menu.webp', 'href' => route('missions.index')],
-        ['libelle' => 'Challenges', 'image' => 'images/challenges-menu.webp', 'href' => route('challenges.index')],
-        ['libelle' => 'Talent of the Week', 'image' => 'images/talentoftheweek-menu.webp', 'href' => route('talentoftheweek.index')],
+        ['libelle' => __('Missions'), 'image' => 'images/hero/missions.webp', 'href' => route('missions.index')],
+        ['libelle' => 'Challenges', 'image' => 'images/hero/challenges.webp', 'href' => route('challenges.index')],
+        ['libelle' => __('Portfolio'), 'image' => 'images/hero/portfolio.webp', 'href' => route('projects.index')],
+        ['libelle' => 'Talent of the Week', 'image' => 'images/hero/talent.webp', 'href' => route('talentoftheweek.index')],
     ];
     // Inclinaison et décalage vertical de chaque carte, de gauche à droite.
     $heroPoses = [

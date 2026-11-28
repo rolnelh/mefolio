@@ -378,9 +378,9 @@ absentes par défaut :
   une pastille vert citron à icône de curseur et une pilule noire à
   icônes de design glissées entre les mots, bouton vert citron
   (`bg-lime-300`) + bouton secondaire blanc, avatars + compteur, puis une
-  rangée de quatre cartes inclinées à bord blanc (Portfolio, Missions,
-  Challenges, Talent of the Week : illustration du site, libellé, lien
-  vers la page), sur une trame de lignes fines. Les avatars retombent sur
+  rangée de quatre cartes inclinées à bord blanc (Missions, Challenges,
+  Portfolio, Talent of the Week : image de `public/images/hero/` fournie
+  par le propriétaire, libellé, lien vers la page), sur une trame de lignes fines. Les avatars retombent sur
   `public/images/avatar.webp` si la photo manque ou ne charge pas. Le propriétaire tient à garder ses
   couleurs de boutons (vert citron) : ne pas les remplacer en reprenant
   une maquette. Le bandeau défilant des domaines a été retiré. Animations
