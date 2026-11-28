@@ -8,7 +8,8 @@
         (font-accent = Playfair Display italique) ; titre et sous-titre en
         Poppins (font-poppins), comme la maquette ;
       - sous-titre, bouton vert citron + bouton secondaire, preuve sociale
-        (avatars : photo du créatif, sinon public/images/avatar.webp) ;
+        (avatars : photo du créatif, sinon public/images/avatar.webp, puis
+        "Ils nous ont déjà rejoints", sans compteur) ;
       - rangée de quatre cartes inclinées à bord blanc qui se chevauchent,
         chacune avec une image (public/images/hero/, fournies par le
         propriétaire), un libellé et un lien : Missions, Challenges,
@@ -17,7 +18,8 @@
     Variables attendues (fournies par home.blade.php) :
     - $heroCreatifs  Collection  Créatifs avec une vraie photo : avatars de la
                                   preuve sociale.
-    - $creatifCount  int         Nombre total de créatifs actifs.
+    - $creatifCount  int         Nombre de créatifs actifs : la preuve sociale
+                                  ne s'affiche que s'il y en a au moins un.
 --}}
 @php
     $heroAvatars = $heroCreatifs->take(4);
@@ -168,11 +170,7 @@
                         @endforeach
                     </div>
                 @endif
-                <p class="text-xs text-gray-500">
-                    <span class="font-semibold text-gray-900">{{ number_format($creatifCount) }}</span>
-                    {{ trans_choice('créatif africain|créatifs africains', $creatifCount) }}
-                    {{ __('nous ont déjà rejoints') }}
-                </p>
+                <p class="text-xs text-gray-500">{{ __('Ils nous ont déjà rejoints') }}</p>
             </div>
         @endif
     </div>
