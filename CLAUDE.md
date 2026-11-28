@@ -372,10 +372,18 @@ absentes par défaut :
 
 - `home/hero.blade.php` suit une maquette fournie par le propriétaire du
   projet (page d'agence web centrée) : titre centré « Découvrez, valorisez
-  et recrutez les talents africains », la fin en italique d'accent (`font-accent` = Instrument Serif, chargée dans
-  `layouts/app.blade.php` et déclarée dans `tailwind.config.js`), bouton
-  vert citron (`bg-lime-300`) + bouton secondaire blanc, avatars +
-  compteur, puis bandeau défilant des domaines créatifs. Animations
+  et recrutez les talents africains », la fin en italique d'accent (`font-accent` = Playfair Display italique, titre et sous-titre en
+  Poppins `font-poppins`, chargées dans
+  `layouts/app.blade.php` et déclarée dans `tailwind.config.js`), avec
+  une pastille vert citron à icône de curseur et une pilule noire à
+  icônes de design glissées entre les mots, bouton vert citron
+  (`bg-lime-300`) + bouton secondaire blanc, avatars + compteur, puis une
+  rangée de quatre cartes inclinées à bord blanc (Missions, Challenges,
+  Portfolio, Talent of the Week : image de `public/images/hero/` fournie
+  par le propriétaire, libellé, lien vers la page), sur une trame de lignes fines. Les avatars retombent sur
+  `public/images/avatar.webp` si la photo manque ou ne charge pas. Le propriétaire tient à garder ses
+  couleurs de boutons (vert citron) : ne pas les remplacer en reprenant
+  une maquette. Le bandeau défilant des domaines a été retiré. Animations
   désactivées si l'utilisateur a activé "réduire les animations"
   (`prefers-reduced-motion`). Historique : éventail de cartes animé
   (PR 69), grande image de fond (PR 70), puis galerie de cartes en
@@ -409,7 +417,9 @@ absentes par défaut :
   d'étapes au-dessus du titre du hero a été retiré à la demande.
 - La barre de nav desktop (`layouts/navigation.blade.php`) suit la même
   maquette : plus de pilule flottante, logo à gauche, liens au centre
-  (grille `lg:grid-cols-[1fr_auto_1fr]`), actions et bouton "S'inscrire"
+  (grille `lg:grid-cols-[1fr_auto_1fr]`) regroupés dans une pilule grise
+  avec un lien Accueil, la page courante (ou le méga-menu qui la contient,
+  prop `actif` de `x-nav-mega`) en pilule noire, actions et bouton "S'inscrire"
   vert citron à droite, fond translucide pleine largeur porté par un
   `<div>` en `w-screen` à l'intérieur de la `<nav>` (pour qu'il se cache
   avec elle au scroll). **Piège** : `100vw` inclut la barre de défilement

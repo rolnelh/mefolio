@@ -14,8 +14,10 @@ export default {
         extend: {
             fontFamily: {
                 jakarta: ["Plus Jakarta Sans", ...defaultTheme.fontFamily.sans],
-                // Italique d'accent des titres (mot en italique du hero).
-                accent: ["Instrument Serif", ...defaultTheme.fontFamily.serif],
+                // Italique d'accent des titres (fin du titre du hero) et
+                // police des titres du hero, d'après la maquette fournie.
+                accent: ["Playfair Display", ...defaultTheme.fontFamily.serif],
+                poppins: ["Poppins", ...defaultTheme.fontFamily.sans],
             },
         },
     },

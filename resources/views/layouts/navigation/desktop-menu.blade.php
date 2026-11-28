@@ -1,6 +1,7 @@
 {{--
-    Liens de navigation desktop (Explorer / Missions / Challenges /
-    Communauté). Chaque menu déroulant est un méga-menu x-nav-mega : liens
+    Liens de navigation desktop (Accueil / Explorer / Missions /
+    Challenges / Communauté), regroupés dans une pilule grise ; la page
+    courante (ou le menu qui la contient) est en pilule noire. Chaque menu déroulant est un méga-menu x-nav-mega : liens
     à gauche (x-nav-mega-link, regroupés sous un petit intitulé de section),
     cartes illustrées à droite (x-nav-mega-card, images dans
     public/images/*-menu.webp). Chaque menu a son propre x-data local, pas
@@ -9,10 +10,16 @@
 @php
     $sectionMenu = 'px-3 mb-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider';
 @endphp
-<div class="hidden lg:flex items-center gap-1">
+<div class="hidden lg:flex items-center gap-0.5 rounded-full bg-gray-100/80 p-1 ring-1 ring-gray-900/5">
+
+    {{-- Accueil --}}
+    <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif
+        class="px-4 py-2 text-sm font-medium rounded-full transition-all {{ request()->routeIs('home') ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-950 hover:bg-white/70' }}">
+        {{ __('Accueil') }}
+    </a>
 
     {{-- Explorer --}}
-    <x-nav-mega :label="__('Explorer')">
+    <x-nav-mega :label="__('Explorer')" :actif="request()->routeIs('projects.*', 'creatifs.*', 'classement.*', 'talentoftheweek.*')">
         <x-slot:liens>
             <div>
                 <p class="{{ $sectionMenu }}">{{ __('Découvrir') }}</p>
@@ -35,7 +42,7 @@
     </x-nav-mega>
 
     {{-- Missions & services --}}
-    <x-nav-mega :label="__('Missions')">
+    <x-nav-mega :label="__('Missions')" :actif="request()->routeIs('missions.*', 'services.*')">
         <x-slot:liens>
             <div>
                 <p class="{{ $sectionMenu }}">{{ __('Freelance') }}</p>
@@ -60,13 +67,13 @@
     </x-nav-mega>
 
     {{-- Challenges --}}
-    <a href="{{ route('challenges.index') }}"
-        class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-950 rounded-full hover:bg-gray-50 transition-all">
+    <a href="{{ route('challenges.index') }}" @if (request()->routeIs('challenges.*')) aria-current="page" @endif
+        class="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-full transition-all {{ request()->routeIs('challenges.*') ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-950 hover:bg-white/70' }}">
         Challenges
     </a>
 
     {{-- Communauté --}}
-    <x-nav-mega :label="__('Communauté')">
+    <x-nav-mega :label="__('Communauté')" :actif="request()->routeIs('blog', 'blog.*', 'hackathons.*')">
         <x-slot:liens>
             <div>
                 <p class="{{ $sectionMenu }}">{{ __('Contenu') }}</p>
