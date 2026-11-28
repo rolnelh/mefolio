@@ -31,18 +31,9 @@ class HomeController extends Controller
     $creatifs = Creatif::where('is_paused', false)->orderBy('created_at', 'desc')->take(8)->get();
     $creatifCount = Creatif::where('is_paused', false)->count();
 
-    // Avatars de la preuve sociale du hero (home/hero.blade.php) :
-    // uniquement des créatifs avec une vraie photo (jamais d'avatars par
-    // initiales).
-    $heroCreatifs = Creatif::where('is_paused', false)
-        ->whereNotNull('photo')
-        ->orderBy('created_at', 'desc')
-        ->take(8)
-        ->get();
-
     $testimonials = Testimonial::active()->orderBy('position')->orderBy('created_at', 'desc')->get();
 
-    return view('home', compact('projects', 'creatifs', 'creatifCount', 'testimonials', 'heroCreatifs'));
+    return view('home', compact('projects', 'creatifs', 'creatifCount', 'testimonials'));
 }
 
 }

@@ -8,21 +8,20 @@
         (font-accent = Playfair Display italique) ; titre et sous-titre en
         Poppins (font-poppins), comme la maquette ;
       - sous-titre, bouton vert citron + bouton secondaire, preuve sociale
-        (avatars : photo du créatif, sinon public/images/avatar.webp, puis
-        "nous ont déjà rejoints", sans compteur) ;
+        (quatre avatars 3D de public/images/avatars/, puis "nous ont déjà
+        rejoints", sans compteur) ;
       - rangée de quatre cartes inclinées à bord blanc qui se chevauchent,
         chacune avec une image (public/images/hero/, fournies par le
         propriétaire), un libellé et un lien : Missions, Challenges,
         Portfolio, Talent of the Week.
 
     Variables attendues (fournies par home.blade.php) :
-    - $heroCreatifs  Collection  Créatifs avec une vraie photo : avatars de la
-                                  preuve sociale.
     - $creatifCount  int         Nombre de créatifs actifs : la preuve sociale
                                   ne s'affiche que s'il y en a au moins un.
 --}}
 @php
-    $heroAvatars = $heroCreatifs->take(4);
+    // Petits cercles de la preuve sociale : avatars 3D de public/images/avatars/.
+    $heroAvatars = collect(range(1, 4))->map(fn ($n) => asset('images/avatars/avatar-' . $n . '.webp'));
 
     // Quatre cartes qui résument ce qu'on fait sur Mefolio, chacune avec
     // une image (public/images/hero/), un libellé et un lien vers sa page.
@@ -162,11 +161,8 @@
             <div class="hero-apparition mt-7 flex items-center justify-center gap-3" style="--d: 600ms">
                 @if ($heroAvatars->count())
                     <div class="flex -space-x-2">
-                        @foreach ($heroAvatars as $hc)
-                            {{-- Photo du créatif, ou l'avatar générique du site si elle est absente ou ne charge pas --}}
-                            <img src="{{ $hc->photo ?: asset('images/avatar.webp') }}" alt="{{ trim($hc->prenom . ' ' . $hc->nom) }}"
-                                onerror="this.onerror=null;this.src='{{ asset('images/avatar.webp') }}'"
-                                class="h-7 w-7 rounded-full bg-gray-200 object-cover ring-2 ring-[#FAFAF8]">
+                        @foreach ($heroAvatars as $avatar)
+                            <img src="{{ $avatar }}" alt="" class="h-7 w-7 rounded-full bg-white object-cover ring-2 ring-[#FAFAF8]">
                         @endforeach
                     </div>
                 @endif

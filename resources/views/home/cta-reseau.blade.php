@@ -1,21 +1,20 @@
 {{--
     Appel à l'action final de l'accueil, sur le modèle d'une maquette
-    fournie : titre centré, puis un "réseau" de créatifs (photos rondes
-    reliées par des lignes en pointillés, avec quelques bulles de messages
-    posées sur les liens), puis les deux boutons.
+    fournie, aux couleurs de la DA (titre Poppins, bouton vert citron) :
+    petit libellé, titre "Prêt à booster votre visibilité ?", phrase
+    d'accroche, puis un "réseau" d'avatars (cercles reliés par des lignes
+    en pointillés, avec quelques bulles de messages posées sur les liens),
+    puis les deux boutons.
 
     Le réseau est dessiné dans un repère en pourcentages : chaque point de
     $reseauPoints a une position (x, y en %) utilisée à la fois pour placer
-    la photo (left/top) et pour tracer les lignes du SVG (viewBox 0 0 100
-    100, étiré sur toute la zone). Pour déplacer un créatif, changer ses
+    l'avatar (left/top) et pour tracer les lignes du SVG (viewBox 0 0 100
+    100, étiré sur toute la zone). Pour déplacer un cercle, changer ses
     coordonnées ; les lignes suivent.
 
-    Variables attendues (fournies par home.blade.php, partagées via
-    @@include) :
-    - $heroCreatifs  Collection  Créatifs avec une vraie photo. Les photos
-                                  sont réutilisées en boucle s'il y a plus
-                                  de points que de créatifs ; sans aucun
-                                  créatif, l'avatar générique du site.
+    Avatars : les cinq illustrations 3D de public/images/avatars/
+    (avatar-1 à avatar-5, fournies par le propriétaire), réutilisées en
+    boucle pour remplir tous les cercles. Aucune variable externe requise.
 --}}
 @php
     $reseauPoints = [
@@ -37,8 +36,7 @@
         ['x' => 68, 'y' => 60, 'texte' => __('Mission : site vitrine'), 'icone' => 'M20 7h-4V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2H4a1 1 0 00-1 1v11a2 2 0 002 2h14a2 2 0 002-2V8a1 1 0 00-1-1zM10 5h4v2h-4V5z', 'mobile' => true],
         ['x' => 42, 'y' => 74, 'texte' => __('Nouveau projet publié'), 'icone' => 'M4 16l4.6-4.6a2 2 0 012.8 0L16 16m-2-2l1.6-1.6a2 2 0 012.8 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z', 'mobile' => false],
     ];
-    $reseauPhotos = $heroCreatifs->pluck('photo')->filter()->values();
-    $photoPoint = fn (int $i) => $reseauPhotos->count() ? $reseauPhotos[$i % $reseauPhotos->count()] : asset('images/avatar.webp');
+    $photoPoint = fn (int $i) => asset('images/avatars/avatar-' . (($i % 5) + 1) . '.webp');
     // Couleur de l'anneau de chaque photo, aux couleurs de la DA.
     $anneaux = ['ring-lime-300', 'ring-gray-900', 'ring-white', 'ring-lime-300', 'ring-gray-200'];
 @endphp
@@ -50,10 +48,13 @@
 </style>
 
 <div class="mx-auto mt-24 max-w-5xl text-center">
-    <h2 class="mx-auto max-w-2xl font-poppins text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-gray-900">
-        {{ __('Mefolio réunit les créatifs africains') }}<br class="hidden sm:block">
-        {{ __('et ceux qui les recrutent') }}
+    <p class="text-xs font-medium text-gray-400">{{ __('Rejoignez la communauté Mefolio') }}</p>
+    <h2 class="mx-auto mt-3 max-w-2xl font-poppins text-3xl sm:text-4xl font-medium tracking-tight leading-tight text-gray-900">
+        {{ __('Prêt à booster votre visibilité ?') }}
     </h2>
+    <p class="mx-auto mt-4 max-w-md px-4 font-poppins text-sm text-gray-500">
+        {{ __('Rejoignez la communauté des créatifs qui transforment leur passion en carrière sur Mefolio.') }}
+    </p>
 
     {{-- Réseau de créatifs --}}
     <div class="relative mx-auto mt-10 h-[300px] sm:h-[420px]" aria-hidden="true">
@@ -73,8 +74,7 @@
 
         @foreach ($reseauPoints as $i => $point)
             <img src="{{ $photoPoint($i) }}" alt=""
-                onerror="this.onerror=null;this.src='{{ asset('images/avatar.webp') }}'"
-                class="reseau-point absolute h-9 w-9 sm:h-14 sm:w-14 rounded-full bg-gray-100 object-cover shadow-md ring-[3px] {{ $anneaux[$i % count($anneaux)] }}"
+                class="reseau-point absolute h-9 w-9 sm:h-14 sm:w-14 rounded-full bg-white object-cover shadow-md ring-[3px] {{ $anneaux[$i % count($anneaux)] }}"
                 style="left: {{ $point['x'] }}%; top: {{ $point['y'] }}%; transform: translate(-50%, -50%); --d: {{ ($i % 5) * 0.7 }}s;">
         @endforeach
 
@@ -89,11 +89,11 @@
 
     <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 px-4">
         <a href="{{ route(auth()->check() ? 'dashboard' : 'register') }}"
-            class="inline-flex items-center rounded-full bg-gray-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-black transition">
+            class="inline-flex items-center rounded-full bg-lime-300 px-6 py-3 text-sm font-semibold text-gray-900 shadow-[0_8px_24px_-8px_rgba(163,230,53,0.9)] hover:bg-lime-200 transition">
             {{ __('Créer mon profil') }}
         </a>
         <a href="mailto:contact@mefolio.com"
-            class="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-700 ring-1 ring-gray-900/10 hover:ring-gray-900/25 transition">
+            class="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-gray-900/10 hover:ring-gray-900/20 transition">
             {{ __("Contacter l'équipe") }} <span aria-hidden="true">→</span>
         </a>
     </div>

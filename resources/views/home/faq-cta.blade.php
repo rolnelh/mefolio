@@ -6,9 +6,8 @@
     droite, questions numérotées (01, 02...) en accordéon : une seule
     ouverte à la fois (x-data local, ouverte = index de la question).
 
-    CTA : délégué à home/cta-reseau.blade.php (titre, réseau de créatifs
-    reliés par des pointillés, boutons), qui utilise $heroCreatifs du scope
-    de home.blade.php. La FAQ elle-même n'attend aucune variable.
+    CTA : délégué à home/cta-reseau.blade.php (titre, réseau d'avatars
+    reliés par des pointillés, boutons). Aucune variable externe requise.
 --}}
 @php
     $faqs = [

@@ -413,10 +413,13 @@ absentes par défaut :
   (`config:cache` relit la config au démarrage du conteneur). `home/faq-cta.blade.php` contient la FAQ (cadre blanc,
   questions numérotées, une seule ouverte à la fois ; pas de plugin
   Alpine `collapse` installé, d'où une simple transition d'opacité) puis
-  inclut `home/cta-reseau.blade.php` : le CTA final, sur une maquette
-  fournie, avec un réseau de photos de créatifs reliées par des
-  pointillés et des bulles de messages (positions en pourcentages
-  partagées entre les photos et le SVG des lignes). Le fil
+  inclut `home/cta-reseau.blade.php` : le CTA final (texte d'origine
+  "Prêt à booster votre visibilité ?"), sur une maquette fournie, avec un
+  réseau d'avatars 3D (`public/images/avatars/avatar-1..5.webp`, en
+  boucle) reliés par des pointillés et des bulles de messages (positions
+  en pourcentages partagées entre les cercles et le SVG des lignes). Les
+  mêmes avatars remplissent les petits cercles de la preuve sociale du
+  hero. Le fil
   d'étapes au-dessus du titre du hero a été retiré à la demande.
 - La barre de nav desktop (`layouts/navigation.blade.php`) suit la même
   maquette : plus de pilule flottante, logo à gauche, liens au centre

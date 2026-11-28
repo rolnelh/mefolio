@@ -4,7 +4,6 @@
     chaque partial pour les variables qu'il attend.
 
     Variables reçues du contrôleur (HomeController::index) :
-    - $heroCreatifs   Collection  Créatifs avec photo (avatars de la preuve sociale du hero).
     - $creatifCount   int         Nombre de créatifs actifs (affiche ou non la preuve sociale).
     - $projects       Collection  Projets récents (grille Projets récents).
     - $creatifs       Collection  Créatifs mis en avant.
