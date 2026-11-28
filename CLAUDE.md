@@ -73,7 +73,8 @@ resources/views/
 │   ├── recent-projects.blade.php
 │   ├── talents.blade.php
 │   ├── testimonials.blade.php
-│   └── faq-cta.blade.php
+│   ├── faq-cta.blade.php
+│   └── cta-reseau.blade.php        CTA final (inclus depuis faq-cta)
 └── layouts/
     ├── navigation.blade.php         orchestrateur (~110 lignes)
     └── navigation/                  un widget de nav par fichier
@@ -412,7 +413,10 @@ absentes par défaut :
   (`config:cache` relit la config au démarrage du conteneur). `home/faq-cta.blade.php` contient la FAQ (cadre blanc,
   questions numérotées, une seule ouverte à la fois ; pas de plugin
   Alpine `collapse` installé, d'où une simple transition d'opacité) puis
-  le CTA final (panneau en léger dégradé dans un cadre blanc). Le fil
+  inclut `home/cta-reseau.blade.php` : le CTA final, sur une maquette
+  fournie, avec un réseau de photos de créatifs reliées par des
+  pointillés et des bulles de messages (positions en pourcentages
+  partagées entre les photos et le SVG des lignes). Le fil
   d'étapes au-dessus du titre du hero a été retiré à la demande.
 - La barre de nav desktop (`layouts/navigation.blade.php`) suit la même
   maquette : plus de pilule flottante, logo à gauche, liens au centre

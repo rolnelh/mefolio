@@ -6,10 +6,9 @@
     droite, questions numérotées (01, 02...) en accordéon : une seule
     ouverte à la fois (x-data local, ouverte = index de la question).
 
-    CTA : cadre blanc contenant un panneau en léger dégradé, petit libellé,
-    grand titre centré, sous-titre, bouton sombre + lien secondaire.
-
-    Aucune variable externe requise.
+    CTA : délégué à home/cta-reseau.blade.php (titre, réseau de créatifs
+    reliés par des pointillés, boutons), qui utilise $heroCreatifs du scope
+    de home.blade.php. La FAQ elle-même n'attend aucune variable.
 --}}
 @php
     $faqs = [
@@ -71,26 +70,6 @@
         </div>
     </div>
 
-    {{-- Appel à l'action --}}
-    <div class="mx-auto mt-16 max-w-4xl rounded-[28px] bg-white p-3 ring-1 ring-gray-900/5 shadow-[0_20px_60px_-30px_rgba(17,24,39,0.25)]">
-        <div class="rounded-[20px] bg-gradient-to-b from-white via-white to-rose-50 px-6 py-14 sm:py-20 text-center">
-            <p class="text-[11px] font-medium text-gray-400">{{ __('Rejoignez la communauté Mefolio') }}</p>
-            <h2 class="mx-auto mt-4 max-w-xl text-3xl sm:text-4xl font-medium tracking-tight leading-tight text-gray-900">
-                {{ __('Prêt à booster votre visibilité ?') }}
-            </h2>
-            <p class="mx-auto mt-4 max-w-md text-sm text-gray-400">
-                {{ __('Rejoignez la communauté des créatifs qui transforment leur passion en carrière sur Mefolio.') }}
-            </p>
-            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="{{ route(auth()->check() ? 'dashboard' : 'register') }}"
-                    class="inline-flex items-center rounded-full bg-gray-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-black transition">
-                    {{ __('Créer mon profil') }}
-                </a>
-                <a href="mailto:contact@mefolio.com"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-700 ring-1 ring-gray-900/10 hover:ring-gray-900/25 transition">
-                    {{ __("Contacter l'équipe") }} <span aria-hidden="true">→</span>
-                </a>
-            </div>
-        </div>
-    </div>
+    {{-- Appel à l'action : réseau de créatifs (partial dédié) --}}
+    @include('home.cta-reseau')
 </section>
