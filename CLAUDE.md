@@ -372,14 +372,16 @@ absentes par défaut :
 
 - `home/hero.blade.php` suit une maquette fournie par le propriétaire du
   projet (page d'agence web centrée) : titre centré « Découvrez, valorisez
-  et recrutez les talents africains », la fin en italique d'accent (`font-accent` = Instrument Serif, chargée dans
+  et recrutez les talents africains », la fin en italique d'accent (`font-accent` = Playfair Display italique, titre et sous-titre en
+  Poppins `font-poppins`, chargées dans
   `layouts/app.blade.php` et déclarée dans `tailwind.config.js`), avec
-  une pastille vert citron à icône de curseur et une photo en pilule
-  (`public/images/hero-dame.webp`) glissées entre les mots, bouton vert citron
+  une pastille vert citron à icône de curseur et une pilule noire à
+  icônes de design glissées entre les mots, bouton vert citron
   (`bg-lime-300`) + bouton secondaire blanc, avatars + compteur, puis une
-  rangée de quatre cartes photo inclinées à bord blanc, sur une trame de
-  lignes fines. Les images des cartes sont celles des projets mis en avant
-  de `config/mefolio.php`. Le propriétaire tient à garder ses
+  rangée de quatre cartes inclinées à bord blanc (Portfolio, Missions,
+  Challenges, Talent of the Week : illustration du site, libellé, lien
+  vers la page), sur une trame de lignes fines. Les avatars retombent sur
+  `public/images/avatar.webp` si la photo manque ou ne charge pas. Le propriétaire tient à garder ses
   couleurs de boutons (vert citron) : ne pas les remplacer en reprenant
   une maquette. Le bandeau défilant des domaines a été retiré. Animations
   désactivées si l'utilisateur a activé "réduire les animations"

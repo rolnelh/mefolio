@@ -3,28 +3,32 @@
       - fond clair avec une trame de lignes fines ;
       - titre centré avec deux éléments glissés entre les mots : une
         pastille vert citron avec une icône de curseur après "valorisez",
-        et une photo en pilule (public/images/hero-dame.webp, recadrée
-        depuis la maquette Fiacre Studio) après "talents africains" ; la
-        fin du titre en italique d'accent (police font-accent) ;
-      - sous-titre, bouton vert citron + bouton secondaire, preuve sociale ;
-      - rangée de quatre cartes photo inclinées, à bord blanc épais, qui
-        se chevauchent.
-    Images des cartes : celles des projets mis en avant (config/mefolio.php,
-    clé projets_vedette), complétées par les photos de créatifs.
+        et une pilule noire avec des icônes de design (plume, palette)
+        après "talents africains" ; la fin du titre en italique d'accent
+        (font-accent = Playfair Display italique) ; titre et sous-titre en
+        Poppins (font-poppins), comme la maquette ;
+      - sous-titre, bouton vert citron + bouton secondaire, preuve sociale
+        (avatars : photo du créatif, sinon public/images/avatar.webp) ;
+      - rangée de quatre cartes inclinées à bord blanc qui se chevauchent,
+        chacune avec une illustration du site, un libellé et un lien :
+        Portfolio, Missions, Challenges, Talent of the Week.
 
     Variables attendues (fournies par home.blade.php) :
     - $heroCreatifs  Collection  Créatifs avec une vraie photo : avatars de la
-                                  preuve sociale, complément des images.
+                                  preuve sociale.
     - $creatifCount  int         Nombre total de créatifs actifs.
 --}}
 @php
     $heroAvatars = $heroCreatifs->take(4);
 
-    $heroImages = collect(config('mefolio.projets_vedette', []))
-        ->map(fn ($v) => ['image' => asset($v['image']), 'titre' => $v['titre']])
-        ->concat($heroCreatifs->map(fn ($c) => ['image' => $c->photo, 'titre' => trim($c->prenom . ' ' . $c->nom)]))
-        ->values();
-    $heroCartes = $heroImages->take(4);
+    // Quatre cartes qui résument ce qu'on fait sur Mefolio, chacune avec
+    // une illustration du site, un libellé et un lien vers sa page.
+    $heroCartes = [
+        ['libelle' => __('Portfolio'), 'image' => 'images/projets/baobab.webp', 'href' => route('projects.index')],
+        ['libelle' => __('Missions'), 'image' => 'images/vision-menu.webp', 'href' => route('missions.index')],
+        ['libelle' => 'Challenges', 'image' => 'images/challenges-menu.webp', 'href' => route('challenges.index')],
+        ['libelle' => 'Talent of the Week', 'image' => 'images/talentoftheweek-menu.webp', 'href' => route('talentoftheweek.index')],
+    ];
     // Inclinaison et décalage vertical de chaque carte, de gauche à droite.
     $heroPoses = [
         '--t: rotate(-9deg) translateY(18px);',
@@ -84,9 +88,9 @@
     {{-- Trame de lignes fines --}}
     <div class="hero-trame pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-    <div class="relative z-10 mx-auto max-w-4xl px-6 text-center">
+    <div class="relative z-10 mx-auto max-w-5xl px-6 text-center">
 
-        <h1 class="hero-apparition text-[2.4rem] sm:text-6xl font-semibold tracking-tight text-gray-900 leading-[1.12]" style="--d: 150ms">
+        <h1 class="hero-apparition font-poppins text-[2.3rem] sm:text-5xl lg:text-[3.6rem] font-medium tracking-tight text-gray-900 leading-[1.12]" style="--d: 150ms">
             {{ __('Découvrez, valorisez') }}
             <span class="inline-flex h-[0.8em] w-[0.8em] -mt-[0.15em] items-center justify-center rounded-full bg-lime-300 align-middle ring-4 ring-white shadow-md" aria-hidden="true">
                 <svg class="h-[0.42em] w-[0.42em] text-gray-900" viewBox="0 0 24 24" fill="currentColor">
@@ -95,11 +99,19 @@
             </span>
             {{ __('et recrutez') }}
             <span class="font-accent italic font-normal tracking-normal">{{ __('les talents africains') }}</span>
-            <img src="{{ asset('images/hero-dame.webp') }}" alt="" aria-hidden="true"
-                class="inline-block h-[0.8em] w-[1.9em] -mt-[0.15em] rounded-full object-cover align-middle ring-4 ring-white shadow-md">
+            <span class="inline-flex h-[0.8em] w-[1.9em] -mt-[0.15em] items-center justify-center gap-[0.12em] rounded-full bg-gray-900 align-middle ring-4 ring-white shadow-md" aria-hidden="true">
+                {{-- Plume de dessin vectoriel + règle : icône "design" --}}
+                <svg class="h-[0.42em] w-[0.42em] text-lime-300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /><path d="M2 2l7.586 7.586" /><circle cx="11" cy="11" r="2" />
+                </svg>
+                <svg class="h-[0.42em] w-[0.42em] text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <circle cx="13.5" cy="6.5" r="1.5" /><circle cx="17.5" cy="10.5" r="1.5" /><circle cx="8.5" cy="7.5" r="1.5" /><circle cx="6.5" cy="12.5" r="1.5" />
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 011.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z" />
+                </svg>
+            </span>
         </h1>
 
-        <p class="hero-apparition mt-6 mx-auto max-w-xl text-base sm:text-lg text-gray-500 leading-relaxed" style="--d: 300ms">
+        <p class="hero-apparition font-poppins mt-6 mx-auto max-w-xl text-sm sm:text-base text-gray-500 leading-relaxed" style="--d: 300ms">
             {{ __('Mefolio aide les créatifs africains à construire leur portfolio, trouver des missions et se connecter à une communauté qui valorise leur travail.') }}
         </p>
 
@@ -148,8 +160,10 @@
                 @if ($heroAvatars->count())
                     <div class="flex -space-x-2">
                         @foreach ($heroAvatars as $hc)
-                            <img src="{{ $hc->photo }}" alt="{{ trim($hc->prenom . ' ' . $hc->nom) }}"
-                                class="h-7 w-7 rounded-full object-cover ring-2 ring-[#FAFAF8]">
+                            {{-- Photo du créatif, ou l'avatar générique du site si elle est absente ou ne charge pas --}}
+                            <img src="{{ $hc->photo ?: asset('images/avatar.webp') }}" alt="{{ trim($hc->prenom . ' ' . $hc->nom) }}"
+                                onerror="this.onerror=null;this.src='{{ asset('images/avatar.webp') }}'"
+                                class="h-7 w-7 rounded-full bg-gray-200 object-cover ring-2 ring-[#FAFAF8]">
                         @endforeach
                     </div>
                 @endif
@@ -162,17 +176,16 @@
         @endif
     </div>
 
-    {{-- Rangée de cartes inclinées --}}
-    @if ($heroCartes->count())
-        <div class="relative z-0 mx-auto mt-14 sm:mt-16 flex max-w-5xl justify-center px-4" aria-hidden="true">
-            @foreach ($heroCartes as $i => $carte)
-                <div class="hero-carte relative {{ $i > 0 ? '-ml-6 sm:-ml-8' : '' }} {{ $i >= 3 ? 'hidden sm:block' : '' }}"
-                    style="{{ $heroPoses[$i] }} --d: {{ 600 + $i * 120 }}ms; z-index: {{ $i + 1 }};">
-                    <span class="block h-36 w-36 sm:h-52 sm:w-52 lg:h-60 lg:w-60 overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_25px_50px_-20px_rgba(17,24,39,0.45)] transition-transform duration-500">
-                        <img src="{{ $carte['image'] }}" alt="" class="h-full w-full rounded-[22px] object-cover">
-                    </span>
-                </div>
-            @endforeach
-        </div>
-    @endif
+    {{-- Rangée de cartes inclinées : Portfolio, Missions, Challenges, Talent of the Week --}}
+    <div class="relative z-0 mx-auto mt-14 sm:mt-16 flex max-w-5xl justify-center px-4">
+        @foreach ($heroCartes as $i => $carte)
+            <a href="{{ $carte['href'] }}" class="hero-carte relative block {{ $i > 0 ? '-ml-6 sm:-ml-8' : '' }} {{ $i >= 3 ? 'hidden sm:block' : '' }}"
+                style="{{ $heroPoses[$i] }} --d: {{ 600 + $i * 120 }}ms; z-index: {{ $i + 1 }};">
+                <span class="relative block h-36 w-36 sm:h-52 sm:w-52 lg:h-60 lg:w-60 overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_25px_50px_-20px_rgba(17,24,39,0.45)] transition-transform duration-500">
+                    <img src="{{ asset($carte['image']) }}" alt="" class="h-full w-full rounded-[22px] object-cover">
+                    <span class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-gray-900 shadow-md">{{ $carte['libelle'] }}</span>
+                </span>
+            </a>
+        @endforeach
+    </div>
 </section>
