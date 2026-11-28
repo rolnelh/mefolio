@@ -27,24 +27,13 @@ class HomeController extends Controller
         ->orderBy('created_at', 'desc')
         ->paginate(8);
 
-    // Section "Nos talents" (home/talents.blade.php) : le nombre de projets
-    // s'affiche sur chaque carte de profil.
-    $creatifs = Creatif::where('is_paused', false)->withCount('projects')->orderBy('created_at', 'desc')->take(8)->get();
+    // Section "Nos talents" (home/talents.blade.php), cartes x-creatif-card.
+    $creatifs = Creatif::where('is_paused', false)->orderBy('created_at', 'desc')->take(8)->get();
     $creatifCount = Creatif::where('is_paused', false)->count();
-
-    // Avatars de la preuve sociale du hero (home/hero.blade.php), et
-    // complément de sa galerie s'il y a trop peu de projets avec image :
-    // uniquement des créatifs avec une vraie photo (jamais d'avatars par
-    // initiales).
-    $heroCreatifs = Creatif::where('is_paused', false)
-        ->whereNotNull('photo')
-        ->orderBy('created_at', 'desc')
-        ->take(8)
-        ->get();
 
     $testimonials = Testimonial::active()->orderBy('position')->orderBy('created_at', 'desc')->get();
 
-    return view('home', compact('projects', 'creatifs', 'creatifCount', 'testimonials', 'heroCreatifs'));
+    return view('home', compact('projects', 'creatifs', 'creatifCount', 'testimonials'));
 }
 
 }

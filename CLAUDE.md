@@ -68,13 +68,13 @@ resources/views/
 ├── home.blade.php                   orchestrateur (~20 lignes)
 ├── home/                            une section de la page d'accueil par fichier
 │   ├── hero.blade.php
-│   ├── avantages.blade.php
 │   ├── benefits.blade.php
 │   ├── steps.blade.php
 │   ├── recent-projects.blade.php
 │   ├── talents.blade.php
 │   ├── testimonials.blade.php
-│   └── faq-cta.blade.php
+│   ├── faq-cta.blade.php
+│   └── cta-reseau.blade.php        CTA final (inclus depuis faq-cta)
 └── layouts/
     ├── navigation.blade.php         orchestrateur (~110 lignes)
     └── navigation/                  un widget de nav par fichier
@@ -378,7 +378,7 @@ absentes par défaut :
   une pastille vert citron à icône de curseur et une pilule noire à
   icônes de design glissées entre les mots, bouton vert citron
   (`bg-lime-300`) + bouton secondaire blanc, avatars + compteur, puis une
-  rangée de quatre cartes inclinées à bord blanc (Missions, Challenges,
+  rangée de quatre cartes inclinées et espacées, à fin bord blanc (Missions, Challenges,
   Portfolio, Talent of the Week : image de `public/images/hero/` fournie
   par le propriétaire, libellé, lien vers la page), sur une trame de lignes fines. Les avatars retombent sur
   `public/images/avatar.webp` si la photo manque ou ne charge pas. Le propriétaire tient à garder ses
@@ -389,16 +389,16 @@ absentes par défaut :
   (PR 69), grande image de fond (PR 70), puis galerie de cartes en
   perspective (PR 71), retirés à la demande.
 - Les sections suivantes de l'accueil suivent aussi des maquettes du
-  propriétaire : `home/avantages.blade.php` (titre sur deux lignes, la
-  seconde en gris, et quatre tuiles avec une pile de mini-cartes
-  inclinées ; utilise `$projects` et `$heroCreatifs` du scope parent),
-  `home/benefits.blade.php` (grille de six cartes blanches, illustration
+  propriétaire : `home/benefits.blade.php` (grille de six cartes blanches, illustration
   à gauche et flèche en haut à droite, icônes de `public/images`) et
-  `home/talents.blade.php` (cartes de profil alternant un style sombre et
-  un style clair à photo plein cadre ; `$creatifs` porte
-  `projects_count` via `withCount('projects')` dans `HomeController`).
-  `x-creatif-card` n'y est plus utilisé mais sert toujours sur
-  `creatifs/index`. `home/recent-projects.blade.php` est une grille de
+  `home/talents.blade.php` (grille de cartes `x-creatif-card`). La carte
+  profil `x-creatif-card`, partagée avec `creatifs/index`, suit une
+  maquette fournie dans la DA Mefolio : photo qui déborde en haut, nom,
+  profession, bio tronquée sur deux lignes, bouton "Voir le profil" ;
+  toutes les cartes aux couleurs du hero (blanc bordé, texte foncé,
+  bouton vert citron). Le propriétaire ne veut pas de cartes de couleurs
+  différentes. La section "Tout votre parcours créatif"
+  (`home/avantages.blade.php`) a été supprimée à sa demande. `home/recent-projects.blade.php` est une grille de
   6 cartes (3 par ligne sur desktop) : image arrondie avec une encoche
   en haut à droite pour deux étiquettes (technologies, sinon catégorie)
   et une encoche en bas à droite pour un bouton rond noir à flèche vert
@@ -413,7 +413,13 @@ absentes par défaut :
   (`config:cache` relit la config au démarrage du conteneur). `home/faq-cta.blade.php` contient la FAQ (cadre blanc,
   questions numérotées, une seule ouverte à la fois ; pas de plugin
   Alpine `collapse` installé, d'où une simple transition d'opacité) puis
-  le CTA final (panneau en léger dégradé dans un cadre blanc). Le fil
+  inclut `home/cta-reseau.blade.php` : le CTA final (texte d'origine
+  "Prêt à booster votre visibilité ?"), sur une maquette fournie, avec un
+  réseau d'avatars 3D (`public/images/avatars/avatar-1..5.webp`, en
+  boucle) reliés par des pointillés et des bulles de messages (positions
+  en pourcentages partagées entre les cercles et le SVG des lignes). Les
+  mêmes avatars remplissent les petits cercles de la preuve sociale du
+  hero. Le fil
   d'étapes au-dessus du titre du hero a été retiré à la demande.
 - La barre de nav desktop (`layouts/navigation.blade.php`) suit la même
   maquette : plus de pilule flottante, logo à gauche, liens au centre
